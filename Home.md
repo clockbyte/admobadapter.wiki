@@ -2,7 +2,7 @@ Welcome to the admobadapter wiki!
 
 # Troubleshooting:
 
-**1. After adding  admobadapter lib to my project I started to get the error **
+** After adding  admobadapter lib to my project I started to get the error **
 ` Error:Gradle: Execution failed for task ':packageAllDebugClassesForMultiDex'.`
  `java.util.zip.ZipException: duplicate entry: com/google/android/gms/internal/zziw.class`
 
