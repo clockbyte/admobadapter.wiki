@@ -1,4 +1,4 @@
-#Recipe for the ListView scrolling with ads
+#The Recipe for the ListView scrolling with ads
 
 Let's start from your XML layout with the list. It could look like this:
 ```xml
