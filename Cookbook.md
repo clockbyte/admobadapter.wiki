@@ -110,7 +110,7 @@ Then in the corresponding java you'll have something like this:
         rvMessages = (RecyclerView) findViewById(R.id.rvMessages);
         rvMessages.setLayoutManager(new LinearLayoutManager(this));
 
-        //creating your adapter, it could be a custom adapter as well
+        //creating your own adapter extending the RecyclerViewAdapterBase<String, RecyclerViewExampleItem>
          RecyclerExampleAdapter adapter  = new RecyclerExampleAdapter(this);
 
         adapterWrapper = new AdmobRecyclerAdapterWrapper(this);
@@ -143,4 +143,91 @@ Then in the corresponding java you'll have something like this:
         super.onDestroy();
         adapterWrapper.destroyAds();
     }
+```
+
+Please create the RecyclerExampleAdapter.java with the following content:
+```java
+import android.content.Context;
+import android.view.ViewGroup;
+
+import com.clockbyte.admobadapter.RecyclerViewAdapterBase;
+import com.clockbyte.admobadapter.ViewWrapper;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class RecyclerExampleAdapter extends RecyclerViewAdapterBase<String, RecyclerViewExampleItem> {
+
+    private List<String> items = new ArrayList<String>();
+
+    private Context mContext;
+
+    public RecyclerExampleAdapter(Context context){
+        mContext = context;
+    }
+
+    @Override
+    public void onBindViewHolder(ViewWrapper<RecyclerViewExampleItem> viewHolder, int position) {
+        RecyclerViewExampleItem rvei = viewHolder.getView();
+        String str = getItem(position);
+        rvei.bind(str);
+    }
+
+    @Override
+    public int getItemCount() {
+        return items.size();
+    }
+
+    @Override
+    protected RecyclerViewExampleItem onCreateItemView(ViewGroup parent, int viewType) {
+        RecyclerViewExampleItem rvei = new RecyclerViewExampleItem(mContext);
+        return rvei;
+    }
+
+    @Override
+    public String getItem(int position) {
+        return items.get(position);
+    }
+
+    public void addAll(List<String> lst){
+        items.addAll(lst);
+    }
+}
+```
+
+You have to extend your custom Adapter class with the RecyclerViewAdapterBase<T, V>: first parameter is a type of your collection to publish to the RecyclerView, the second one is the type of view to present each item. In the example its' T:String and V:RecyclerViewExampleItem. Then you'll create the xml to present each item in the RecyclerView
+```xml
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="50dp">
+
+    <TextView android:id="@+id/tvText" android:layout_width="match_parent"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:layout_height="wrap_content"
+        android:textColor="#000000"/>
+
+</FrameLayout>
+```
+
+And the corresponding java for it
+```java
+import android.content.Context;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+
+public class RecyclerViewExampleItem extends FrameLayout {
+
+    TextView tvText;
+
+    public RecyclerViewExampleItem(Context context) {
+        super(context);
+        inflate(context, R.layout.recyclerview_item, this);
+        tvText = ((TextView) findViewById(R.id.tvText));
+    }
+
+    public void bind(String str){
+        tvText.setText(str); //publishing the text from you data collection to each item in the RecyclerView
+    }
+}
 ```
