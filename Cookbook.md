@@ -259,7 +259,7 @@ I used the adUnitId from [Mr. Brogdon's example](https://github.com/googleads/go
     ads:adUnitId="@string/test_admob_express_unit_id"/><!--set your admob unit ID here.-->
 ```
 
-**The very important stuff** (I have stucked on it for a time) to set the ads:adSize and the ads:adUnitId right in the XML. It doesn't work for me if I set the adUnitID/adSize in Java by methods ```setAdUnitID()/setAdSize()``` so I guess it's a bug (?!). 
+**The very important stuff** (I have stucked on it for a time) is to set the ads:adSize and the ads:adUnitId right in the XML. It doesn't work for me if I set the adUnitID/adSize in Java by methods ```setAdUnitID()/setAdSize()``` so I guess it's a bug (?!). 
 
 Then in your Activity's Java you'll have the following stuff (for RecyclerView):
 ```java
