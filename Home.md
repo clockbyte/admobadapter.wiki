@@ -48,7 +48,7 @@ When you'll be ready to deploy your app to Release you'll have to register in th
 #Base usage
 The quick and dirty start is shown in the sampleapp of the project (to switch the sample between the RecyclerView and ListView examples kindly edit the ```AndroidManifest.xml```)
 
-The Developer's guide on native ads could be found [here](https://developers.google.com/admob/android/native).
+The Developer's guide on native ads could be found [here](https://firebase.google.com/docs/admob/android/native-express).
 
 The cook recipes could be found in the [Wiki](https://github.com/clockbyte/admobadapter/wiki/Cookbook)
 
