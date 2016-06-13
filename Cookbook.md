@@ -238,6 +238,16 @@ I'd like to thank [Andrew Brogdon](https://github.com/RedBrogdon) for his [amazi
 The code is very same to the Recipes 1 & 2 so I'll post it based on the Recipe 2 (Advanced ads in RecyclerView) with the new things only. If you need the Express ads in ListView you can easily modify the Recipe 1 in the same way OR just take a look at the sampleapp (switch to Recipe you interested in by modifying the sampleapp's manifest file).
 At first you should create a layout with a ListView/RecyclerView for your Activity and a corresponding Java for it as it has been described in the Recipes 1/2. You could use the same XML (kindly see in Recipe 2) for it so I won't post it here again. The code for RecyclerViewExampleItem/RecyclerExampleAdapter will be the same too. The Java for your Activity will be different a bit so we'll take a look at it below.
 
+I guess **the important thing** is to use the latest versions (at this moment) of the following plugins:
+
+**in app's build.gradle**
+```xml
+dependencies {
+        classpath 'com.android.tools.build:gradle:2.1.2'
+        classpath 'com.google.gms:google-services:3.0.0'
+}
+```
+
 I used the adUnitId from [Mr. Brogdon's example](https://github.com/googleads/googleads-mobile-android-examples) for a test purposes but you have to go to your Admob Console and create there a new Express native banner for your app, set up it's CSS and get the unit ID there. Also you should modify our sample or create your own XML layout for the Express ad item. For instance create the **layout\adexpresslistview_item.xml** with the following:
 ```xml
     <com.google.android.gms.ads.NativeExpressAdView
