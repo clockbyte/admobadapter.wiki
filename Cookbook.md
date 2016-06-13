@@ -1,4 +1,4 @@
-#The Recipe 1 for the ListView scrolling with ADVANCED ads
+#The Recipe 1 for the ListView scrolling with Advanced ads
 
 Let's start from your XML layout with the list. It could look like this:
 ```xml
@@ -76,7 +76,7 @@ Then in the corresponding java you'll have something like this:
     }
 ```
 
-#The Recipe 2 for the RecyclerView scrolling with ADVANCED ads
+#The Recipe 2 for the RecyclerView scrolling with Advanced ads
 
 The code is very same to the Recipe 1 (listview) so I'll post it here with the new comments only
 
@@ -232,7 +232,7 @@ public class RecyclerViewExampleItem extends FrameLayout {
 }
 ```
 
-#The Recipe 3 for the ListView/RecyclerView scrolling with EXPRESS ads
+#The Recipe 3 for the RecyclerView scrolling with Express ads
 
 I'd like to thank [Andrew Brogdon](https://github.com/RedBrogdon) for his [amazing samples](https://github.com/googleads/googleads-mobile-android-examples) for the Express ads. He has saved a lot of my days :)
 The code is very same to the Recipes 1 & 2 so I'll post it based on the Recipe 2 (Advanced ads in RecyclerView) with the new things only. If you need the Express ads in ListView you can easily modify the Recipe 1 in the same way OR just take a look at the sampleapp (switch to Recipe you interested in by modifying the sampleapp's manifest file).
