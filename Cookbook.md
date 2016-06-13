@@ -1,4 +1,4 @@
-#The Recipe 1 for the ListView scrolling with ads
+#The Recipe 1 for the ListView scrolling with ADVANCED ads
 
 Let's start from your XML layout with the list. It could look like this:
 ```xml
@@ -76,7 +76,7 @@ Then in the corresponding java you'll have something like this:
     }
 ```
 
-#The Recipe 2 for the RecyclerView scrolling with ads
+#The Recipe 2 for the RecyclerView scrolling with ADVANCED ads
 
 The code is very same to the Recipe 1 (listview) so I'll post it here with the new comments only
 
@@ -122,7 +122,7 @@ Then in the corresponding java you'll have something like this:
         //Sets the number of your data items between ad blocks, by default it equals to 10.
         adapterWrapper.setNoOfDataBetweenAds(10);
 
-        rvMessages.setAdapter(adapterWrapper); // setting an AdmobRecyclerAdapterWrapper to a ListView
+        rvMessages.setAdapter(adapterWrapper); // setting an AdmobRecyclerAdapterWrapper to a RecyclerView
 
         //preparing the collection of data
         final String sItem = "item #";
@@ -230,4 +230,82 @@ public class RecyclerViewExampleItem extends FrameLayout {
         tvText.setText(str); //publishing the text from you data collection to each item in the RecyclerView
     }
 }
+```
+
+#The Recipe 3 for the ListView/RecyclerView scrolling with EXPRESS ads
+
+I'd like to thank [Andrew Brogdon](https://github.com/RedBrogdon) for his [amazing samples](https://github.com/googleads/googleads-mobile-android-examples) for the Express ads. He has saved a lot of my days :)
+The code is very same to the Recipes 1 & 2 so I'll post it based on the Recipe 2 (Advanced ads in RecyclerView) with the new things only. If you need the Express ads in ListView you can easily modify the Recipe 1 in the same way OR just take a look at the sampleapp (switch to Recipe you interested in by modifying the sampleapp's manifest file).
+At first you should create a layout with a ListView/RecyclerView for your Activity and a corresponding Java for it as it has been described in the Recipes 1/2. You could use the same XML (kindly see in Recipe 2) for it so I won't post it here again. The code for RecyclerViewExampleItem/RecyclerExampleAdapter will be the same too. The Java for your Activity will be different a bit so we'll take a look at it below.
+
+I used the adUnitId from [Mr. Brogdon's example](https://github.com/googleads/googleads-mobile-android-examples) for a test purposes but you have to go to your Admob Console and create there a new Express native banner for your app, set up it's CSS and get the unit ID there. Also you should modify our sample or create your own XML layout for the Express ad item. For instance create the **layout\adexpresslistview_item.xml** with the following:
+```xml
+    <com.google.android.gms.ads.NativeExpressAdView
+    xmlns:ads="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    ads:adSize="320x150"
+    ads:adUnitId="@string/test_admob_express_unit_id"/><!--set your admob unit ID here.-->
+```
+
+**The very important stuff** (I have stucked on it for a time) to set the ads:adSize and the ads:adUnitId right in the XML. It doesn't work for me if I set the adUnitID/adSize in Java by methods ```setAdUnitID()/setAdSize()``` so I guess it's a bug (?!). 
+
+Then in your Activity's Java you'll have the following stuff (for RecyclerView):
+```java
+    RecyclerView rvMessages;
+    AdmobExpressRecyclerAdapterWrapper adapterWrapper;
+
+//...
+
+//The same as in the Recipe 2
+ @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main_recycleview);
+
+        initRecyclerViewItems();
+    }
+    
+     //here we have a few differences
+     private void initRecyclerViewItems() {
+        rvMessages = (RecyclerView) findViewById(R.id.rvMessages);
+        rvMessages.setLayoutManager(new LinearLayoutManager(this));
+
+        //creating your own adapter extending the RecyclerViewAdapterBase<String, RecyclerViewExampleItem>
+         RecyclerExampleAdapter adapter  = new RecyclerExampleAdapter(this);
+
+        adapterWrapper = new AdmobExpressRecyclerAdapterWrapper(this);
+        //TODO it's important to set your test device ID 
+        //(you can find it in LogCat after launching the debug session i.e. by word "test")
+        //if you launch app on emulator and experience some troubles
+        // try passing the constant AdRequest.DEVICE_ID_EMULATOR
+        adapterWrapper.setTestDeviceId(getString(R.string.testDeviceID));//set an unique test device ID
+
+        //TODO set your custom Express Ad layout here. NOTE you have to set adUnitID/adSize in XML.
+        //It doesn't work for me if I set the unit ID in code with the method setAdUnitID() so it seems to be a bug
+        adapterWrapper.setExpressAdsLayoutId(R.layout.adexpresslistview_item);
+
+        //the code below is the same as in the Recipe 2
+        adapterWrapper.setAdapter(adapter);
+
+        adapterWrapper.setLimitOfAds(3);
+        adapterWrapper.setNoOfDataBetweenAds(10);
+        rvMessages.setAdapter(adapterWrapper); 
+
+        final String sItem = "item #";
+        ArrayList<String> lst = new ArrayList<String>(100);
+        for(int i=1;i<=100;i++)
+            lst.add(sItem.concat(Integer.toString(i)));
+
+        adapter.addAll(lst);
+        adapter.notifyDataSetChanged();
+    }
+
+   //The same code as in the Recipe 2
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        adapterWrapper.destroyAds();
+    }
 ```
