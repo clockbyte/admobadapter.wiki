@@ -47,6 +47,9 @@ Then in the corresponding java you'll have something like this:
         //display more than one ad block at the visible part of the screen,
         // so you should choose this parameter carefully and according to your item's height and screen resolution of a target devices
         adapterWrapper.setNoOfDataBetweenAds(10);
+        
+        //Sets the first ad block index (zero-based) in the adapter, by default it equals to 0
+        adapterWrapper.setFirstAdIndex(2);
 
         //It's a test admob ID. Please replace it with a real one only when you will be ready to deploy your product to the Release!
         //Otherwise your Admob account could be banned
@@ -121,6 +124,9 @@ Then in the corresponding java you'll have something like this:
 
         //Sets the number of your data items between ad blocks, by default it equals to 10.
         adapterWrapper.setNoOfDataBetweenAds(10);
+
+        //Sets the first ad block index (zero-based) in the adapter, by default it equals to 0
+        adapterWrapper.setFirstAdIndex(2);
 
         rvMessages.setAdapter(adapterWrapper); // setting an AdmobRecyclerAdapterWrapper to a RecyclerView
 
@@ -301,6 +307,8 @@ Then in your Activity's Java you'll have the following stuff (for RecyclerView):
 
         adapterWrapper.setLimitOfAds(3);
         adapterWrapper.setNoOfDataBetweenAds(10);
+        adapterWrapper.setFirstAdIndex(2);
+
         rvMessages.setAdapter(adapterWrapper); 
 
         final String sItem = "item #";
