@@ -1,1 +1,1 @@
-# Now you are able to set an index of a 1st adv block, kindly pull the first_adv_index (experimental) branch.
+The new feature for setting an index of the 1st adv block, just pull the **first_adv_index branch** (experimental).
