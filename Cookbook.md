@@ -296,7 +296,8 @@ Then in your Activity's Java you'll have the following stuff (for RecyclerView):
         //(you can find it in LogCat after launching the debug session i.e. by word "test")
         //if you launch app on emulator and experience some troubles
         // try passing the constant AdRequest.DEVICE_ID_EMULATOR
-        adapterWrapper.setTestDeviceId(getString(R.string.testDeviceID));//set an unique test device ID
+        adapterWrapper.addTestDeviceId(getString(R.string.testDeviceID));//set an unique test device ID
+        adapterWrapper.addTestDeviceId(AdRequest.DEVICE_ID_EMULATOR);
 
         //TODO set your custom Express Ad layout here. NOTE you have to set adUnitID/adSize in XML.
         //It doesn't work for me if I set the unit ID in code with the method setAdUnitID() so it seems to be a bug
