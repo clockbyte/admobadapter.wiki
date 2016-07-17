@@ -262,20 +262,9 @@ dependencies {
 }
 ```
 
-I used the adUnitId from [Mr. Brogdon's example](https://github.com/googleads/googleads-mobile-android-examples) for a test purposes but you have to go to your Admob Console and create there a new Express native banner for your app, set up it's CSS and get the unit ID there. Also you should modify our sample or create your own XML layout for the Express ad item. For instance create the **layout\adexpresslistview_item.xml** with the following:
-```xml
-    <com.google.android.gms.ads.NativeExpressAdView
-    xmlns:ads="http://schemas.android.com/apk/res-auto"
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    ads:adSize="320x150"
-    ads:adUnitId="@string/test_admob_express_unit_id"/><!--set your admob unit ID here.-->
-```
+I used the adUnitId from [Mr. Brogdon's example](https://github.com/googleads/googleads-mobile-android-examples) for a test purposes but you have to go to your Admob Console and create there a new Express native banner for your app, set up it's CSS and get the unit ID there. 
 
-**The very important stuff** (I have stucked on it for a time) is to set the ads:adSize and the ads:adUnitId right in the XML. It doesn't work for me if I set the adUnitID/adSize in Java by methods ```setAdUnitID()/setAdSize()``` so I guess it's a bug (?!). 
-
-Then in your Activity's Java you'll have the following stuff (for RecyclerView):
+For instance in your Activity's Java you'll have the following stuff (for RecyclerView):
 ```java
     RecyclerView rvMessages;
     AdmobExpressRecyclerAdapterWrapper adapterWrapper;
@@ -311,9 +300,10 @@ Then in your Activity's Java you'll have the following stuff (for RecyclerView):
         adapterWrapper.addTestDeviceId(getString(R.string.testDeviceID));//set an unique test device ID
         adapterWrapper.addTestDeviceId(AdRequest.DEVICE_ID_EMULATOR);
 
-        //TODO set your custom Express Ad layout here. NOTE you have to set adUnitID/adSize in XML.
-        //It doesn't work for me if I set the unit ID in code with the method setAdUnitID() so it seems to be a bug
-        adapterWrapper.setExpressAdsLayoutId(R.layout.adexpresslistview_item);
+        //due to the docs you should set the ad size before ads will be loaded
+        //AdSize.FULL_WIDTH x 150 is default size.
+        adapterWrapper.setAdSize(new AdSize(AdSize.FULL_WIDTH,150));
+        adapterWrapper.setAdsUnitId(getString(R.string.test_admob_express_unit_id));
 
         //the code below is the same as in the Recipe 2
         adapterWrapper.setAdapter(adapter);
