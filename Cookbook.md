@@ -19,6 +19,10 @@ Then in the corresponding java you'll have something like this:
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main_listview);
 
+        //highly-recommended in Firebase docs to initialize things early as possible
+        //test_admob_app_id is different with unit_id! you could get it in your Admob console 
+        MobileAds.initialize(getApplicationContext(), getString(R.string.test_admob_app_id));
+
         initListViewItems();
     }
     
@@ -101,6 +105,10 @@ Then in the corresponding java you'll have something like this:
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main_recycleview);
+
+        //highly-recommended in Firebase docs to initialize things early as possible
+        //test_admob_app_id is different with unit_id! you could get it in your Admob console 
+        MobileAds.initialize(getApplicationContext(), getString(R.string.test_admob_app_id));
 
         initRecyclerViewItems();
     }
@@ -279,6 +287,10 @@ Then in your Activity's Java you'll have the following stuff (for RecyclerView):
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main_recycleview);
+
+        //highly-recommended in Firebase docs to initialize things early as possible
+        //test_admob_app_id is different with unit_id! you could get it in your Admob console 
+        MobileAds.initialize(getApplicationContext(), getString(R.string.test_admob_app_id));
 
         initRecyclerViewItems();
     }
