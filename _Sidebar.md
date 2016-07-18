@@ -1,1 +1,1 @@
-The new feature for setting an index of the 1st adv block, just pull the [first_adv_index branch](https://github.com/clockbyte/admobadapter/tree/first_adv_index) (experimental).
+The new feature to inject your own implementation of indices logic. Pull the [first_adv_index branch(experimental)](https://github.com/clockbyte/admobadapter/tree/first_adv_index).
