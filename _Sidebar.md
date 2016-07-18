@@ -1,1 +1,1 @@
-The new feature to inject your own implementation of indices logic. Pull the [first_adv_index branch(experimental)](https://github.com/clockbyte/admobadapter/tree/first_adv_index).
+We finally released [v1.1](https://github.com/clockbyte/admobadapter/releases/tag/v1.1)!
