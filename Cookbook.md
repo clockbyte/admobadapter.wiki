@@ -289,7 +289,7 @@ For instance in your Activity's Java you'll have the following stuff (for Recycl
         rvMessages = (RecyclerView) findViewById(R.id.rvMessages);
         rvMessages.setLayoutManager(new LinearLayoutManager(this));
 
-        //creating your own adapter extending the RecyclerViewAdapterBase<String, RecyclerViewExampleItem>
+        //creating your own adapter
          RecyclerExampleAdapter adapter  = new RecyclerExampleAdapter(this);
 
         adapterWrapper = new AdmobExpressRecyclerAdapterWrapper(this);
