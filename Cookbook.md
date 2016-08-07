@@ -38,10 +38,23 @@ Then in the corresponding java you'll have something like this:
                 android.R.layout.simple_list_item_1);
 
         adapterWrapper = new AdmobAdapterWrapper(this);
-        adapterWrapper.setAdapter(adapter); //wrapping your adapter with a AdmobAdapterWrapper.
-        //here you can use the following string to set your custom layouts for a different types of native ads
-        //adapterWrapper.setInstallAdsLayoutId(R.layout.your_installad_layout);
-        //adapterWrapper.setcontentAdsLayoutId(R.layout.your_installad_layout);
+//********upcoming in the v1.2 !
+        //By default both types of ads are loaded by wrapper.
+        // To set which of them to show in the list you should use an appropriate ctor
+        //adapterWrapper = new AdmobAdapterWrapper(this, EnumSet.of(EAdType.ADVANCED_INSTALLAPP));
+//********
+
+        //wrapping your adapter with a AdmobAdapterWrapper.
+        adapterWrapper.setAdapter(adapter); 
+        
+//********upcoming in the v1.2 !
+        //inject your custom layout and strategy of binding for installapp/content  ads
+        //here you should pass the extended NativeAdLayoutContext
+        //by default it has a value InstallAppAdLayoutContext.getDefault()
+        //adapterWrapper.setInstallAdsLayoutContext(...);
+        //by default it has a value ContentAdLayoutContext.getDefault()
+        //adapterWrapper.setContentAdsLayoutContext(...);
+//********
 
         //Sets the max count of ad blocks per dataset, by default it equals to 3 (according to the Admob's policies and rules)
         adapterWrapper.setLimitOfAds(3);
@@ -125,7 +138,23 @@ Then in the corresponding java you'll have something like this:
          RecyclerExampleAdapter adapter  = new RecyclerExampleAdapter(this);
 
         adapterWrapper = new AdmobRecyclerAdapterWrapper(this);
+//********upcoming in the v1.2 !
+        //By default both types of ads are loaded by wrapper.
+        // To set which of them to show in the list you should use an appropriate ctor
+        //adapterWrapper = new AdmobRecyclerAdapterWrapper(this, EnumSet.of(EAdType.ADVANCED_INSTALLAPP));
+//********
+
+        //wrapping your adapter with a AdmobAdapterWrapper.
         adapterWrapper.setAdapter(adapter);
+
+//********upcoming in the v1.2 !
+        //inject your custom layout and strategy of binding for installapp/content  ads
+        //here you should pass the extended NativeAdLayoutContext
+        //by default it has a value InstallAppAdLayoutContext.getDefault()
+        //adapterWrapper.setInstallAdsLayoutContext(...);
+        //by default it has a value ContentAdLayoutContext.getDefault()
+        //adapterWrapper.setContentAdsLayoutContext(...);
+//********
 
         //Sets the max count of ad blocks per dataset, by default it equals to 3 (according to the Admob's policies and rules)
         adapterWrapper.setLimitOfAds(3);
