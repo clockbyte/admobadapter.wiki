@@ -38,11 +38,10 @@ Then in the corresponding java you'll have something like this:
                 android.R.layout.simple_list_item_1);
 
 //********upcoming in the v1.2 !
-        //The second parameter is the admob unitId. By default the test unitId is used so you can pass null.
-        //Please replace it with a real unitId got from Admob console but 
-        // only when you will be ready to deploy your product to the Release!
-        //Otherwise your Admob account could be banned
-        adapterWrapper = new AdmobAdapterWrapper(this, null);
+        test devices' ids
+        String[] testDevicesIds = new String[]{getString(R.string.testDeviceID),AdRequest.DEVICE_ID_EMULATOR};
+        //when you'll be ready for release please use another ctor with admobReleaseUnitId instead.
+        adapterWrapper = new AdmobAdapterWrapper(this, testDevicesIds);
 
         //By default both types of ads are loaded by wrapper.
         // To set which of them to show in the list you should use an appropriate ctor
@@ -138,14 +137,13 @@ Then in the corresponding java you'll have something like this:
          RecyclerExampleAdapter adapter  = new RecyclerExampleAdapter(this);
 
 //********upcoming in the v1.2 !
-        //The second parameter is the admob unitId. By default the test unitId is used so you can pass null.
-        //Please replace it with a real unitId got from Admob console but 
-        // only when you will be ready to deploy your product to the Release!
-        //Otherwise your Admob account could be banned
-        adapterWrapper = new AdmobRecyclerAdapterWrapper(this, null);
+        test devices' ids
+        String[] testDevicesIds = new String[]{getString(R.string.testDeviceID),AdRequest.DEVICE_ID_EMULATOR};
+        //when you'll be ready for release please use another ctor with admobReleaseUnitId instead.
+        adapterWrapper = new AdmobRecyclerAdapterWrapper(this, testDevicesIds);
         //By default both types of ads are loaded by wrapper.
         // To set which of them to show in the list you should use an appropriate ctor
-        //adapterWrapper = new AdmobRecyclerAdapterWrapper(this, null, EnumSet.of(EAdType.ADVANCED_INSTALLAPP));
+        //adapterWrapper = new AdmobRecyclerAdapterWrapper(this, testDevicesIds, EnumSet.of(EAdType.ADVANCED_INSTALLAPP));
 //********
 
         //wrapping your adapter with a AdmobAdapterWrapper.
