@@ -37,11 +37,16 @@ Then in the corresponding java you'll have something like this:
         ArrayAdapter<String> adapter  = new ArrayAdapter<String>(this,
                 android.R.layout.simple_list_item_1);
 
-        adapterWrapper = new AdmobAdapterWrapper(this);
 //********upcoming in the v1.2 !
+        //The second parameter is the admob unitId. By default the test unitId is used so you can pass null.
+        //Please replace it with a real unitId got from Admob console but 
+        // only when you will be ready to deploy your product to the Release!
+        //Otherwise your Admob account could be banned
+        adapterWrapper = new AdmobAdapterWrapper(this, null);
+
         //By default both types of ads are loaded by wrapper.
         // To set which of them to show in the list you should use an appropriate ctor
-        //adapterWrapper = new AdmobAdapterWrapper(this, EnumSet.of(EAdType.ADVANCED_INSTALLAPP));
+        //adapterWrapper = new AdmobAdapterWrapper(this, null, EnumSet.of(EAdType.ADVANCED_INSTALLAPP));
 //********
 
         //wrapping your adapter with a AdmobAdapterWrapper.
@@ -67,11 +72,6 @@ Then in the corresponding java you'll have something like this:
         
         //Sets the first ad block index (zero-based) in the adapter, by default it equals to 0
         adapterWrapper.setFirstAdIndex(2);
-
-        //It's a test admob ID. Please replace it with a real one only when you will be ready to deploy your product to the Release!
-        //Otherwise your Admob account could be banned
-        //String admobUnitId = getResources().getString(R.string.banner_admob_unit_id);
-        //adapterWrapper.setAdmobReleaseUnitId(admobUnitId);
 
         lvMessages.setAdapter(adapterWrapper); // setting an AdmobAdapterWrapper to a ListView
 
@@ -137,11 +137,15 @@ Then in the corresponding java you'll have something like this:
         //creating your own adapter extending the RecyclerViewAdapterBase<String, RecyclerViewExampleItem>
          RecyclerExampleAdapter adapter  = new RecyclerExampleAdapter(this);
 
-        adapterWrapper = new AdmobRecyclerAdapterWrapper(this);
 //********upcoming in the v1.2 !
+        //The second parameter is the admob unitId. By default the test unitId is used so you can pass null.
+        //Please replace it with a real unitId got from Admob console but 
+        // only when you will be ready to deploy your product to the Release!
+        //Otherwise your Admob account could be banned
+        adapterWrapper = new AdmobRecyclerAdapterWrapper(this, null);
         //By default both types of ads are loaded by wrapper.
         // To set which of them to show in the list you should use an appropriate ctor
-        //adapterWrapper = new AdmobRecyclerAdapterWrapper(this, EnumSet.of(EAdType.ADVANCED_INSTALLAPP));
+        //adapterWrapper = new AdmobRecyclerAdapterWrapper(this, null, EnumSet.of(EAdType.ADVANCED_INSTALLAPP));
 //********
 
         //wrapping your adapter with a AdmobAdapterWrapper.
