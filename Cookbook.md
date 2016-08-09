@@ -323,18 +323,13 @@ For instance in your Activity's Java you'll have the following stuff (for Recycl
         //creating your own adapter
          RecyclerExampleAdapter adapter  = new RecyclerExampleAdapter(this);
 
-        adapterWrapper = new AdmobExpressRecyclerAdapterWrapper(this);
-        //TODO it's important to set your test device ID 
-        //(you can find it in LogCat after launching the debug session i.e. by word "test")
-        //if you launch app on emulator and experience some troubles
-        // try passing the constant AdRequest.DEVICE_ID_EMULATOR
-        adapterWrapper.addTestDeviceId(getString(R.string.testDeviceID));//set an unique test device ID
-        adapterWrapper.addTestDeviceId(AdRequest.DEVICE_ID_EMULATOR);
-
-        //due to the docs you should set the ad size before ads will be loaded
-        //AdSize.FULL_WIDTH x 150 is default size.
-        adapterWrapper.setAdSize(new AdSize(AdSize.FULL_WIDTH,150));
-        adapterWrapper.setAdsUnitId(getString(R.string.test_admob_express_unit_id));
+         //your test devices' ids
+        String[] testDevicesIds = new String[]{getString(R.string.testDeviceID),AdRequest.DEVICE_ID_EMULATOR};
+        //when you'll be ready for release please use another ctor with admobReleaseUnitId instead.
+        adapterWrapper = new AdmobExpressRecyclerAdapterWrapper(this, testDevicesIds);
+        //By default the ad size is set to FULL_WIDTHx150
+        //To set a custom size you should use an appropriate ctor
+        //adapterWrapper = new AdmobExpressRecyclerAdapterWrapper(this, testDevicesIds, new AdSize(AdSize.FULL_WIDTH, 150));
 
         //the code below is the same as in the Recipe 2
         adapterWrapper.setAdapter(adapter);
@@ -362,7 +357,7 @@ For instance in your Activity's Java you'll have the following stuff (for Recycl
     }
 ```
 
-#I stucked with getting the correct item/index of a source collection in a ListView/RecyclerView click handler.
+#In CASE you stucked with getting the correct item/index of a source collection in a ListView/RecyclerView click handler.
 
 According to this [issue](https://github.com/clockbyte/admobadapter/issues/10) just use the following example in your click handler:
 ```java
