@@ -1,7 +1,7 @@
 Admob Adapter
 ======================
 
-The reference to the [DOCUMENTATION](https://github.com/clockbyte/admobadapter/wiki/Cookbook) for people who are in hurry!
+The reference to the [COOK RECIPES](https://github.com/clockbyte/admobadapter/wiki/Cookbook) for people who are in hurry!
 
 Admob Adapter is an Android library that makes it easy to integrate [Admob native ads](https://firebase.google.com/docs/admob/android/native) (both Express and Advanced) into ```ListView/RecyclerView``` in the way that is shown in the following image/animation.
 
@@ -16,6 +16,16 @@ Admob Adapter is an Android library that makes it easy to integrate [Admob nativ
 * Easy to update ad blocks periodically
 
 The admobadapter-sampleapp shows the available features and customizations.
+
+#Installation
+Now you are able to link Admobadapter via Gradle like this
+```shell
+dependencies {
+//link other libs
+    compile 'com.github.clockbyte:admobadapter:1.2'
+}
+```
+[Here](https://github.com/clockbyte/admobadapter/wiki/Installation) you could find more ways.
 
 #Base usage
 The quick and dirty start is shown in the sampleapp of the project (to switch the sample between the RecyclerView and ListView examples kindly edit the ```AndroidManifest.xml```)
