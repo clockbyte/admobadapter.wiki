@@ -37,8 +37,7 @@ Then in the corresponding java you'll have something like this:
         ArrayAdapter<String> adapter  = new ArrayAdapter<String>(this,
                 android.R.layout.simple_list_item_1);
 
-//********upcoming in the v1.2 !
-        test devices' ids
+        //test devices' ids
         String[] testDevicesIds = new String[]{getString(R.string.testDeviceID),AdRequest.DEVICE_ID_EMULATOR};
         //when you'll be ready for release please use another ctor with admobReleaseUnitId instead.
         adapterWrapper = new AdmobAdapterWrapper(this, testDevicesIds);
@@ -46,19 +45,16 @@ Then in the corresponding java you'll have something like this:
         //By default both types of ads are loaded by wrapper.
         // To set which of them to show in the list you should use an appropriate ctor
         //adapterWrapper = new AdmobAdapterWrapper(this, null, EnumSet.of(EAdType.ADVANCED_INSTALLAPP));
-//********
 
         //wrapping your adapter with a AdmobAdapterWrapper.
         adapterWrapper.setAdapter(adapter); 
         
-//********upcoming in the v1.2 !
         //inject your custom layout and strategy of binding for installapp/content  ads
         //here you should pass the extended NativeAdLayoutContext
         //by default it has a value InstallAppAdLayoutContext.getDefault()
         //adapterWrapper.setInstallAdsLayoutContext(...);
         //by default it has a value ContentAdLayoutContext.getDefault()
         //adapterWrapper.setContentAdsLayoutContext(...);
-//********
 
         //Sets the max count of ad blocks per dataset, by default it equals to 3 (according to the Admob's policies and rules)
         adapterWrapper.setLimitOfAds(3);
@@ -136,27 +132,23 @@ Then in the corresponding java you'll have something like this:
         //creating your own adapter extending the RecyclerViewAdapterBase<String, RecyclerViewExampleItem>
          RecyclerExampleAdapter adapter  = new RecyclerExampleAdapter(this);
 
-//********upcoming in the v1.2 !
-        test devices' ids
+        //test devices' ids
         String[] testDevicesIds = new String[]{getString(R.string.testDeviceID),AdRequest.DEVICE_ID_EMULATOR};
         //when you'll be ready for release please use another ctor with admobReleaseUnitId instead.
         adapterWrapper = new AdmobRecyclerAdapterWrapper(this, testDevicesIds);
         //By default both types of ads are loaded by wrapper.
         // To set which of them to show in the list you should use an appropriate ctor
         //adapterWrapper = new AdmobRecyclerAdapterWrapper(this, testDevicesIds, EnumSet.of(EAdType.ADVANCED_INSTALLAPP));
-//********
 
         //wrapping your adapter with a AdmobAdapterWrapper.
         adapterWrapper.setAdapter(adapter);
 
-//********upcoming in the v1.2 !
         //inject your custom layout and strategy of binding for installapp/content  ads
         //here you should pass the extended NativeAdLayoutContext
         //by default it has a value InstallAppAdLayoutContext.getDefault()
         //adapterWrapper.setInstallAdsLayoutContext(...);
         //by default it has a value ContentAdLayoutContext.getDefault()
         //adapterWrapper.setContentAdsLayoutContext(...);
-//********
 
         //Sets the max count of ad blocks per dataset, by default it equals to 3 (according to the Admob's policies and rules)
         adapterWrapper.setLimitOfAds(3);
@@ -166,6 +158,9 @@ Then in the corresponding java you'll have something like this:
 
         //Sets the first ad block index (zero-based) in the adapter, by default it equals to 0
         adapterWrapper.setFirstAdIndex(2);
+
+        //if you use several view types in your source adapter then you have to set the biggest view type value with the following method
+        //adapterWrapper.setViewTypeBiggestSource(100);
 
         rvMessages.setAdapter(adapterWrapper); // setting an AdmobRecyclerAdapterWrapper to a RecyclerView
 
@@ -337,6 +332,9 @@ For instance in your Activity's Java you'll have the following stuff (for Recycl
         adapterWrapper.setLimitOfAds(3);
         adapterWrapper.setNoOfDataBetweenAds(10);
         adapterWrapper.setFirstAdIndex(2);
+
+        //if you use several view types in your source adapter then you have to set the biggest view type value with the following method
+        //adapterWrapper.setViewTypeBiggestSource(100);
 
         rvMessages.setAdapter(adapterWrapper); 
 
