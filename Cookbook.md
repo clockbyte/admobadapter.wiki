@@ -362,7 +362,7 @@ According to this [issue](https://github.com/clockbyte/admobadapter/issues/10) j
  lvMessages.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                //********UPDATE from trunk or get 1.2.4 in gradle
+                //********UPDATE from master or get 1.2.4 in gradle
                 final AdmobAdapterCalculator adapterCalc = adapterWrapper.getAdapterCalculator();
                 int fetchedAdsCnt = adapterWrapper.getFetchedAdsCount();
                 int sourceCnt = adapterWrapper.getAdapter().getCount();
