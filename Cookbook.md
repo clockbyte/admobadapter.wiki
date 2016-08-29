@@ -359,16 +359,19 @@ For instance in your Activity's Java you'll have the following stuff (for Recycl
 
 According to this [issue](https://github.com/clockbyte/admobadapter/issues/10) just use the following example in your click handler:
 ```java
-lvMessages.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-                                              @Override
-                                              public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                                                  final AdmobAdapterCalculator adapterCalc = adapterWrapper.getAdapterCalculator();
-                                                  int originalPos = adapterCalc.getOriginalContentPosition(position);
-                                                  Toast.makeText(getApplicationContext(),
-                                                          "Click: " + String.valueOf(originalPos),
-                                                          Toast.LENGTH_SHORT).show();
-                                              }
-                                          });
+ lvMessages.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                //********UPDATE from trunk or get 1.2.4 in gradle
+                final AdmobAdapterCalculator adapterCalc = adapterWrapper.getAdapterCalculator();
+                int fetchedAdsCnt = adapterWrapper.getFetchedAdsCount();
+                int sourceCnt = adapterWrapper.getAdapter().getCount();
+                int originalPos = adapterCalc.getOriginalContentPosition(position, fetchedAdsCnt, sourceCnt);
+                Toast.makeText(getApplicationContext(),
+                        "Click: " + String.valueOf(originalPos),
+                        Toast.LENGTH_SHORT).show();
+            }
+        });
 ```
 
 BTW **AdmobAdapterCalculator** gives you some other handy transformations with indices, kindly look into the documented code to know more. Also now you are able to inject your own indices logic to adapter wrapper. Just extend/override the **AdmobAdapterCalculator** with your implementation and pass it to the method adapterWrapper.setAdapterCalculator(...). 
