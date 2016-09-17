@@ -129,7 +129,7 @@ Then in the corresponding java you'll have something like this:
         rvMessages = (RecyclerView) findViewById(R.id.rvMessages);
         rvMessages.setLayoutManager(new LinearLayoutManager(this));
 
-        //creating your own adapter extending the RecyclerViewAdapterBase<String, RecyclerViewExampleItem>
+        //creating your own adapter
          RecyclerExampleAdapter adapter  = new RecyclerExampleAdapter(this);
 
         //test devices' ids
@@ -188,18 +188,16 @@ Then in the corresponding java you'll have something like this:
 Please create the RecyclerExampleAdapter.java with the following content:
 ```java
 import android.content.Context;
+import android.support.v7.widget.RecyclerView;
 import android.view.ViewGroup;
-
-import com.clockbyte.admobadapter.RecyclerViewAdapterBase;
+import android.widget.ListView;
 import com.clockbyte.admobadapter.ViewWrapper;
-
 import java.util.ArrayList;
 import java.util.List;
 
-public class RecyclerExampleAdapter extends RecyclerViewAdapterBase<String, RecyclerViewExampleItem> {
+public class RecyclerExampleAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     private List<String> items = new ArrayList<String>();
-
     private Context mContext;
 
     public RecyclerExampleAdapter(Context context){
@@ -235,7 +233,7 @@ public class RecyclerExampleAdapter extends RecyclerViewAdapterBase<String, Recy
 }
 ```
 
-You have to extend your custom Adapter class with the RecyclerViewAdapterBase<T, V>: first parameter is a type of your collection to publish to the RecyclerView, the second one is the type of view to present each item. In the example its' T:String and V:RecyclerViewExampleItem. Then you'll create the xml to present each item in the RecyclerView
+You have to extend your custom Adapter class with the RecyclerView.Adapter<RecyclerView.ViewHolder>. Then you'll create the xml to present each item in the RecyclerView
 ```xml
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
