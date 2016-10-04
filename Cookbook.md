@@ -1,3 +1,5 @@
+##Contents
+
 * [Recipe 1 for a ListView with Advanced ads](https://github.com/clockbyte/admobadapter/wiki/Cookbook#the-recipe-1-for-the-listview-scrolling-with-advanced-ads)
 * [Recipe 2 for a RecyclerView with Advanced ads](https://github.com/clockbyte/admobadapter/wiki/Cookbook#the-recipe-2-for-the-recyclerview-scrolling-with-advanced-ads)
 * [Recipe 3 for a RecyclerView with Express ads](https://github.com/clockbyte/admobadapter/wiki/Cookbook#the-recipe-3-for-the-recyclerview-scrolling-with-express-ads) (hot :100:)
