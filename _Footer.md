@@ -1,0 +1,1 @@
+[Was it useful? Please star our project!](https://github.com/clockbyte/admobadapter/stargazers)
