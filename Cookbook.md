@@ -1,4 +1,10 @@
-#The Recipe 1 for the ListView scrolling with Advanced ads
+* [Recipe 1 for a ListView with Advanced ads](https://github.com/clockbyte/admobadapter/wiki/Cookbook#the-recipe-1-for-the-listview-scrolling-with-advanced-ads)
+* [Recipe 2 for a RecyclerView with Advanced ads](https://github.com/clockbyte/admobadapter/wiki/Cookbook#the-recipe-2-for-the-recyclerview-scrolling-with-advanced-ads)
+* [Recipe 3 for a RecyclerView with Express ads](https://github.com/clockbyte/admobadapter/wiki/Cookbook#the-recipe-3-for-the-recyclerview-scrolling-with-express-ads) (hot :100:)
+* [HOWTO get the correct item/index of a source collection in a ListView/RecyclerView's click handler](https://github.com/clockbyte/admobadapter/wiki/Cookbook#in-case-you-stucked-with-getting-the-correct-itemindex-of-a-source-collection-in-a-listviewrecyclerview-click-handler)
+* [HOWTO change/inject a custom layout for Advanced/Express ads](https://github.com/clockbyte/admobadapter/wiki/Cookbook#in-case-you-want-to-changeinject-a-custom-layout-for-ads)
+
+#The Recipe 1 for a ListView scrolling with Advanced ads
 
 Let's start from your XML layout with the list. It could look like this:
 ```xml
@@ -91,7 +97,7 @@ Then in the corresponding java you'll have something like this:
     }
 ```
 
-#The Recipe 2 for the RecyclerView scrolling with Advanced ads
+#The Recipe 2 for a RecyclerView scrolling with Advanced ads
 
 The code is very same to the Recipe 1 (listview) so I'll post it here with the new comments only
 
@@ -270,7 +276,7 @@ public class RecyclerViewExampleItem extends FrameLayout {
 }
 ```
 
-#The Recipe 3 for the RecyclerView scrolling with Express ads
+#The Recipe 3 for a RecyclerView scrolling with Express ads
 
 I'd like to thank [Andrew Brogdon](https://github.com/RedBrogdon) for his [amazing samples](https://github.com/googleads/googleads-mobile-android-examples) for the Express ads. He has saved a lot of my days :)
 The code is very same to the Recipes 1 & 2 so I'll post it based on the Recipe 2 (Advanced ads in RecyclerView) with the new things only. If you need the Express ads in ListView you can easily modify the Recipe 1 in the same way OR just take a look at the sampleapp (switch to Recipe you interested in by modifying the sampleapp's manifest file).
