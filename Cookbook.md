@@ -373,3 +373,20 @@ According to this [issue](https://github.com/clockbyte/admobadapter/issues/10) j
 ```
 
 BTW **AdmobAdapterCalculator** gives you some other handy transformations with indices, kindly look into the documented code to know more. Also now you are able to inject your own indices logic to adapter wrapper. Just extend/override the **AdmobAdapterCalculator** with your implementation and pass it to the method adapterWrapper.setAdapterCalculator(...). 
+
+#In CASE you want to change/inject a custom layout for ads
+
+The layout for **Express** ads could be customized in your Admob console while creation of a native banner. According to this [issue](https://github.com/clockbyte/admobadapter/issues/31) you can inject a custom layout for **Advanced** ads  using the following snippet:
+```java
+//inject your custom layout and strategy of binding for installapp/content  ads.
+//Pass the extended NativeAdLayoutContext.
+//by default it has a value InstallAppAdLayoutContext.getDefault()
+InstallAppAdLayoutContext installContext  = new InstallAppAdLayoutContext(R.layout.yourInstallAdLayout);
+adapterWrapper.setInstallAdsLayoutContext(installContext );
+
+//The same is for ContentAds.
+//by default it has a value ContentAdLayoutContext.getDefault()
+ContentAdLayoutContext contentContext  = new ContentAdLayoutContext (R.layout.yourContentAdLayout);
+adapterWrapper.setContentAdsLayoutContext(contentContext);
+```
+You should **extend the base classes InstallAppAdLayoutContext/ContentAdLayoutContext** and **override the method bind()** in both with your custom binding strategy. See the source code of **InstallAppAdLayoutContext/ContentAdLayoutContext** to get better the way of binding :) 
