@@ -5,6 +5,7 @@
 * [Recipe 3 RecyclerView with Express ads](https://github.com/clockbyte/admobadapter/wiki/Cookbook#the-recipe-3-for-a-recyclerview-scrolling-with-express-ads) (hot :100:)
 * [HOWTO get the correct item/index of a source collection in a ListView/RecyclerView's click handler](https://github.com/clockbyte/admobadapter/wiki/Cookbook#in-case-you-stucked-with-getting-the-correct-itemindex-of-a-source-collection-in-a-listviewrecyclerview-click-handler)
 * [HOWTO change/inject a custom layout for Advanced/Express ads](https://github.com/clockbyte/admobadapter/wiki/Cookbook#in-case-you-want-to-changeinject-a-custom-layout-for-ads)
+* [HOWTO change/inject a custom layout for Advanced/Express ads](https://github.com/clockbyte/admobadapter/wiki/Cookbook#in-case-you-want-to-use-a-multiple-unit-ids)
 
 #The Recipe 1 for a ListView scrolling with Advanced ads
 
@@ -398,3 +399,31 @@ ContentAdLayoutContext contentContext  = new ContentAdLayoutContext (R.layout.yo
 adapterWrapper.setContentAdsLayoutContext(contentContext);
 ```
 You should **extend the base classes InstallAppAdLayoutContext/ContentAdLayoutContext** and **override the method bind()** in both with your custom binding strategy. See the source code of **InstallAppAdLayoutContext/ContentAdLayoutContext** to get better the way of binding :) 
+
+
+#In CASE you want to use a multiple unit ids
+
+> since v1.3
+
+Just use a new ctor and pass your ad presets. When the next ad block is to be presented in the list the wrapper gets the next preset from this array like it was a FIFO (a queue). If the limit of ads to show is greater than the count of presets, it loops the iteration on presets. For instance you have set 2 presets (preset1 and preset2) and limit of ads = 5. Then it should use presets in the following order:
+preset1
+preset2
+preset1
+preset2
+preset1
+
+```java
+        //your test devices' ids
+        String[] testDevicesIds = new String[]{getString(R.string.testDeviceID),AdRequest.DEVICE_ID_EMULATOR};
+//set your ad presets.
+        ExpressAdPreset[] presets = new ExpressAdPreset[]{
+//a preset with default size
+                new ExpressAdPreset("ca-app-pub-000/111"),
+                new ExpressAdPreset("ca-app-pub-222/333", new AdSize(AdSize.FULL_WIDTH, 200)),
+//...etc
+        };
+        //when you'll be ready for release just use ctor without testDevicesIds.
+        adapterWrapper = new AdmobExpressRecyclerAdapterWrapper(this, Arrays.asList(presets), testDevicesIds);
+
+       //...other setup as usual.
+```
