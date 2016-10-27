@@ -5,7 +5,7 @@
 * [Recipe 3 RecyclerView with Express ads](https://github.com/clockbyte/admobadapter/wiki/Cookbook#the-recipe-3-for-a-recyclerview-scrolling-with-express-ads) (hot :100:)
 * [HOWTO get the correct item/index of a source collection in a ListView/RecyclerView's click handler](https://github.com/clockbyte/admobadapter/wiki/Cookbook#in-case-you-stucked-with-getting-the-correct-itemindex-of-a-source-collection-in-a-listviewrecyclerview-click-handler)
 * [HOWTO change/inject a custom layout for Advanced/Express ads](https://github.com/clockbyte/admobadapter/wiki/Cookbook#in-case-you-want-to-changeinject-a-custom-layout-for-ads)
-* [HOWTO change/inject a custom layout for Advanced/Express ads](https://github.com/clockbyte/admobadapter/wiki/Cookbook#in-case-you-want-to-use-a-multiple-unit-ids)
+* [HOWTO use multiple unit ids](https://github.com/clockbyte/admobadapter/wiki/Cookbook#in-case-you-want-to-use-a-multiple-unit-ids)
 
 #The Recipe 1 for a ListView scrolling with Advanced ads
 
