@@ -406,7 +406,7 @@ You should **extend the base classes InstallAppAdLayoutContext/ContentAdLayoutCo
 
 Thanks to good fellow [**@mourjan**](https://github.com/mourjan) now we have such a feature :)
 
-> Available since v1.3
+> Available since v1.3.0
 
 Just use a new ctor and pass your ad presets. When the next ad block is to be presented in the list the wrapper gets the next preset from this array like it was a FIFO (a queue). If the limit of ads to show is greater than the count of presets, it loops the iteration on presets. For instance you have set 2 presets (preset1 and preset2) and limit of ads = 5. Then it should use presets in the following order:
 * preset1
@@ -438,7 +438,7 @@ Also use the `ExpressAdPreset.DEFAULT` to get the test preset for Express Ads wi
 
 A contribution of [**@lujop**](https://github.com/lujop)
 
-> Available since v1.3
+> Available since v1.3.0
 
 Overload the method **wrapAdView()** to add ad blocks to the children of any GroupView**. Here is a very simple example how you can do it. 
 
