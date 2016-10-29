@@ -2,7 +2,7 @@
 ```shell
 dependencies {
 //link other libs
-    compile 'com.github.clockbyte:admobadapter:1.2'
+    compile 'com.github.clockbyte:admobadapter:1.x'
 }
 ```
 
@@ -11,7 +11,7 @@ dependencies {
 <dependency>
     <groupId>com.github.clockbyte</groupId>
     <artifactId>admobadapter</artifactId>
-    <version>1.2</version>
+    <version>1.x</version>
 </dependency>
 ```
 
