@@ -1,1 +1,1 @@
-#We've finally released [v1.2](https://github.com/clockbyte/admobadapter/releases/tag/v1.2)! No flickering, no empty spaces!
+#We've released [v1.3.0](https://github.com/clockbyte/admobadapter/releases/tag/v1.3.0)! use multiple unit ids! wrap the ad into your view!
