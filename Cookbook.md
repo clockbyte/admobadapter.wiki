@@ -405,7 +405,7 @@ You should **extend the base classes InstallAppAdLayoutContext/ContentAdLayoutCo
 
 Thanks to good fellow [**@mourjan**](https://github.com/mourjan) now we have such a feature :)
 
-> since v1.3
+> Available since v1.3
 
 Just use a new ctor and pass your ad presets. When the next ad block is to be presented in the list the wrapper gets the next preset from this array like it was a FIFO (a queue). If the limit of ads to show is greater than the count of presets, it loops the iteration on presets. For instance you have set 2 presets (preset1 and preset2) and limit of ads = 5. Then it should use presets in the following order:
 * preset1
@@ -431,3 +431,47 @@ Just use a new ctor and pass your ad presets. When the next ad block is to be pr
 ```
 
 Also use the `ExpressAdPreset.DEFAULT` to get the test preset for Express Ads with Admob's test unit id.
+
+
+#In CASE you want to wrap your ad blocks into a ViewGroup (CardView, FrameLayout, etc)
+
+A contribution of [**@lujop**](https://github.com/lujop)
+
+> Available since v1.3
+
+Overload the method **wrapAdView()** to add ad blocks to the children of any GroupView**. Here is a very simple example how you can do it. 
+
+```java
+        //your test devices' ids
+        String[] testDevicesIds = new String[]{getString(R.string.testDeviceID),AdRequest.DEVICE_ID_EMULATOR};
+
+        adapterWrapper = new AdmobExpressRecyclerAdapterWrapper(this, testDevicesIds){
+            @Override
+            protected ViewGroup wrapAdView(NativeExpressAdViewHolder adViewHolder, ViewGroup parent, int viewType) {
+
+                //get ad view
+                NativeExpressAdView adView = adViewHolder.getAdView();
+
+                RecyclerView.LayoutParams lp = new RecyclerView.LayoutParams(RecyclerView.LayoutParams.MATCH_PARENT,
+                        RecyclerView.LayoutParams.WRAP_CONTENT);
+                CardView cardView = new CardView(MainActivity_RecyclerView_Express.this);
+                cardView.setLayoutParams(lp);
+
+                TextView textView = new TextView(MainActivity_RecyclerView_Express.this);
+                textView.setLayoutParams(lp);
+                textView.setText("Ad is loading...");
+                textView.setTextColor(Color.RED);
+
+                cardView.addView(textView);
+                //wrapping
+                cardView.addView(adView);
+                //return wrapper(!) view
+                return cardView;
+            }
+        };
+
+       //...other setup as usual.
+```
+
+By default (in `super.wrapAdView(adViewHolder, parent, viewType)`) this method returns the ad view itself (`adViewHolder.getAdView()`). Also you could inflate your **ViewGroup** from xml and return it in this method.
+Pay attention to the **NativeExpressAdViewHolder adViewHolder**, it contains the ad view itself and also some useful states of current ad block (for instance if it was failed to load). And it is possible that this class will be improved and extended with other extra-info and events in future. 
