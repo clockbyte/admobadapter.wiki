@@ -96,7 +96,7 @@ Then in the corresponding java you'll have something like this:
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        adapterWrapper.destroyAds();
+        adapterWrapper.release();
     }
 ```
 
@@ -190,7 +190,7 @@ Then in the corresponding java you'll have something like this:
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        adapterWrapper.destroyAds();
+        adapterWrapper.release();
     }
 ```
 
@@ -358,7 +358,7 @@ For instance in your Activity's Java you'll have the following stuff (for Recycl
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        adapterWrapper.destroyAds();
+        adapterWrapper.release();
     }
 ```
 
