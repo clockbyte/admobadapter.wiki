@@ -403,7 +403,7 @@ You should **extend the base classes InstallAppAdLayoutContext/ContentAdLayoutCo
 
 #In CASE you want to use a multiple unit ids
 
-Thanks to good fellow @mourjan now we have such a feature :)
+Thanks to good fellow [**@mourjan**](https://github.com/mourjan) now we have such a feature :)
 
 > since v1.3
 
