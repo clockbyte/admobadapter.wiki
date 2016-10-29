@@ -406,11 +406,11 @@ You should **extend the base classes InstallAppAdLayoutContext/ContentAdLayoutCo
 > since v1.3
 
 Just use a new ctor and pass your ad presets. When the next ad block is to be presented in the list the wrapper gets the next preset from this array like it was a FIFO (a queue). If the limit of ads to show is greater than the count of presets, it loops the iteration on presets. For instance you have set 2 presets (preset1 and preset2) and limit of ads = 5. Then it should use presets in the following order:
-preset1
-preset2
-preset1
-preset2
-preset1
+* preset1
+* preset2
+* preset1
+* preset2
+* preset1
 
 ```java
         //your test devices' ids
@@ -427,3 +427,5 @@ preset1
 
        //...other setup as usual.
 ```
+
+Also use the `ExpressAdPreset.DEFAULT` to get the test preset for Express Ads with Admob's test unit id.
