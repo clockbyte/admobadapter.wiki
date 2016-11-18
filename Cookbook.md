@@ -215,8 +215,13 @@ public class RecyclerExampleAdapter extends RecyclerView.Adapter<RecyclerView.Vi
     }
 
     @Override
-    public void onBindViewHolder(ViewWrapper<RecyclerViewExampleItem> viewHolder, int position) {
-        RecyclerViewExampleItem rvei = viewHolder.getView();
+    public ViewWrapper<RecyclerViewExampleItem> onCreateViewHolder(ViewGroup parent, int viewType) {
+        return new ViewWrapper<RecyclerViewExampleItem>(new RecyclerViewExampleItem(mContext));
+    }
+
+    @Override
+    public void onBindViewHolder(RecyclerView.ViewHolder viewHolder, int position) {
+        RecyclerViewExampleItem rvei = (RecyclerViewExampleItem) viewHolder.itemView;
         String str = getItem(position);
         rvei.bind(str);
     }
@@ -226,13 +231,6 @@ public class RecyclerExampleAdapter extends RecyclerView.Adapter<RecyclerView.Vi
         return items.size();
     }
 
-    @Override
-    protected RecyclerViewExampleItem onCreateItemView(ViewGroup parent, int viewType) {
-        RecyclerViewExampleItem rvei = new RecyclerViewExampleItem(mContext);
-        return rvei;
-    }
-
-    @Override
     public String getItem(int position) {
         return items.get(position);
     }
