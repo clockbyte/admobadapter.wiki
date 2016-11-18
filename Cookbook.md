@@ -197,17 +197,22 @@ Then in the corresponding java you'll have something like this:
 
 Please create the RecyclerExampleAdapter.java with the following content:
 ```java
+package ...;
+
 import android.content.Context;
 import android.support.v7.widget.RecyclerView;
 import android.view.ViewGroup;
 import android.widget.ListView;
+
 import com.clockbyte.admobadapter.ViewWrapper;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class RecyclerExampleAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     private List<String> items = new ArrayList<String>();
+
     private Context mContext;
 
     public RecyclerExampleAdapter(Context context){
