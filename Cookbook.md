@@ -7,6 +7,7 @@
 * [HOWTO change/inject a custom layout for Advanced/Express ads](https://github.com/clockbyte/admobadapter/wiki/Cookbook#in-case-you-want-to-changeinject-a-custom-layout-for-ads)
 * [HOWTO use multiple unit ids](https://github.com/clockbyte/admobadapter/wiki/Cookbook#in-case-you-want-to-use-a-multiple-unit-ids)
 * [HOWTO wrap your ad blocks into a ViewGroup (e.g. CardView)](https://github.com/clockbyte/admobadapter/wiki/Cookbook#in-case-you-want-to-wrap-your-ad-blocks-into-a-viewgroup-cardview-framelayout-etc)
+* [HOWTO use library with FirebaseAdapter](https://github.com/clockbyte/admobadapter/wiki/Cookbook#in-case-you-want-to-use-library-with-firebaseadapter)
 
 #The Recipe 1 for a ListView scrolling with Advanced ads
 
