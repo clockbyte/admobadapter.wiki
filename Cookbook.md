@@ -479,3 +479,8 @@ Overload the method **wrapAdView()** to add ad blocks to the children of any Gro
 
 By default (in `super.wrapAdView(adViewHolder, parent, viewType)`) this method returns the ad view itself (`adViewHolder.getAdView()`). Also you could inflate your **ViewGroup** from xml and return it in this method.
 Pay attention to the **NativeExpressAdViewHolder adViewHolder**, it contains the ad view itself and also some useful states of current ad block (for instance if it was failed to load). And it is possible that this class will be improved and extended with other extra-info and events in future. 
+
+
+#In CASE you want to use library with FirebaseAdapter
+
+[Here is](https://github.com/kerolloskromer/database) some code shared with short howto.
