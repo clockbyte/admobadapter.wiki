@@ -371,7 +371,7 @@ For instance in your Activity's Java you'll have the following stuff (for Recycl
 
 > Available since v1.3.1
 
-According to this [issue](https://github.com/clockbyte/admobadapter/issues/10) and thanks to guy @aa-contorra use the following snippet in your click handler:
+According to this [issue](https://github.com/clockbyte/admobadapter/issues/10) and thanks to guy [**@aa-contorra**](https://github.com/aa-contorra) use the following snippet in your click handler:
 ```java
  lvMessages.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
