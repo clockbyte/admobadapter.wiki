@@ -369,16 +369,18 @@ For instance in your Activity's Java you'll have the following stuff (for Recycl
 
 #In CASE you stucked with getting the correct item/index of a source collection in a ListView/RecyclerView click handler.
 
-According to this [issue](https://github.com/clockbyte/admobadapter/issues/10) just use the following example in your click handler:
+> Available since v1.3.1
+
+According to this [issue](https://github.com/clockbyte/admobadapter/issues/10) and thanks to guy @aa-contorra use the following snippet in your click handler:
 ```java
  lvMessages.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                //********UPDATE from master or get 1.2.4 in gradle
+                //********UPDATE from master or get 1.3.1 in gradle
                 final AdmobAdapterCalculator adapterCalc = adapterWrapper.getAdapterCalculator();
-                int fetchedAdsCnt = adapterWrapper.getFetchedAdsCount();
+                int fetchingAdsCnt = adapterWrapper.getFetchingAdsCount();
                 int sourceCnt = adapterWrapper.getAdapter().getCount();
-                int originalPos = adapterCalc.getOriginalContentPosition(position, fetchedAdsCnt, sourceCnt);
+                int originalPos = adapterCalc.getOriginalContentPosition(position, fetchingAdsCnt, sourceCnt);
                 Toast.makeText(getApplicationContext(),
                         "Click: " + String.valueOf(originalPos),
                         Toast.LENGTH_SHORT).show();
