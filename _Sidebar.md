@@ -1,1 +1,1 @@
-#We've released [v1.3.1](https://github.com/clockbyte/admobadapter/releases/tag/v1.3.1)! use multiple unit ids! wrap the ad into your view!
+#We've released [v1.3.1](https://github.com/clockbyte/admobadapter/releases/tag/v1.3.1)! some bugfixes (see release info)
