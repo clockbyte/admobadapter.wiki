@@ -1,15 +1,15 @@
 ## [v1.3.1](https://github.com/clockbyte/admobadapter/releases/tag/v1.3.1) Fixes!
-a fix for https://github.com/clockbyte/admobadapter/issues/53
-a fix for https://github.com/clockbyte/admobadapter/issues/49
-Bump build tools version, firebase-ads and support libs versions to the latest.
+* a fix for https://github.com/clockbyte/admobadapter/issues/53
+* a fix for https://github.com/clockbyte/admobadapter/issues/49
+* Bump build tools version, firebase-ads and support libs versions to the latest.
 
 ## [v1.3.0](https://github.com/clockbyte/admobadapter/releases/tag/v1.3.0) Multiple unit Ids. Wrapping of ad views!
-@mourjan has provided multiple unit ids/ AdSize (named as ExpressAsPresets)
-@lujop has implemented wrapping of ad views with a custom GroupView.
-fix minor bugs, including a hide or duplicate of the source items with an incorrect unit id.
-updated: build tools, some references, gradle plugin
-update examples in sampleapp
-minor changes
+* @mourjan has provided multiple unit ids/ AdSize (named as ExpressAsPresets)
+* @lujop has implemented wrapping of ad views with a custom GroupView.
+* fix minor bugs, including a hide or duplicate of the source items with an incorrect unit id.
+* updated: build tools, some references, gradle plugin
+* update examples in sampleapp
+* minor changes
 
 ## [v1.2](https://github.com/clockbyte/admobadapter/releases/tag/v1.2) No empty spaces!
 - **hide empty spaces while ads are loading**
@@ -25,10 +25,10 @@ minor changes
 - AdmobFetcherExpress methods were synced
 
 ## [v1.1](https://github.com/clockbyte/admobadapter/releases/tag/v1.1) Custom indices
-1. Now you are able to inject your own indices logic to adapter wrapper. Just inherit from AdmobAdapterCalculator and pass your implementation to the method adapterWrapper.setAdapterCalculator(...). 
-2. Ads express size issue was fixed, now you should set it from code (see Recipe 3 in our Cookbook).
-3. An ability to set custom index of the first ad block was implemented
-4. the method setTestDeviceId() is marked as deprecated, please use addTestDeviceId() instead
+* Now you are able to inject your own indices logic to adapter wrapper. Just inherit from AdmobAdapterCalculator and pass your implementation to the method adapterWrapper.setAdapterCalculator(...). 
+* Ads express size issue was fixed, now you should set it from code (see Recipe 3 in our Cookbook).
+* An ability to set custom index of the first ad block was implemented
+* the method setTestDeviceId() is marked as deprecated, please use addTestDeviceId() instead
 
 ## [v1.0](https://github.com/clockbyte/admobadapter/releases/tag/v1.0) 
-add Express ads: ListView/RecyclerView support
+* add Express ads: ListView/RecyclerView support
