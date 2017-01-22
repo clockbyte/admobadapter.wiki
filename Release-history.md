@@ -1,5 +1,5 @@
 ## [v1.3.1](https://github.com/clockbyte/admobadapter/releases/tag/v1.3.1) Fixes!
-* a fix for https://github.com/clockbyte/admobadapter/issues/53
+* a quite critical fix for https://github.com/clockbyte/admobadapter/issues/53
 * a fix for https://github.com/clockbyte/admobadapter/issues/49
 * Bump build tools version, firebase-ads and support libs versions to the latest.
 
