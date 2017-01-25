@@ -1,4 +1,4 @@
-## [v1.3.2](https://github.com/clockbyte/admobadapter/releases/tag/v1.3.2) 
+## [v1.3.2](https://github.com/clockbyte/admobadapter/releases/tag/v1.3.2) Fixes!
 * a fix for negative fetched count via PR by [@d-kostadinov](https://github.com/d-kostadinov).
 
 ## [v1.3.1](https://github.com/clockbyte/admobadapter/releases/tag/v1.3.1) Fixes!
