@@ -1,4 +1,4 @@
-##Gradle
+## Gradle
 ```shell
 dependencies {
 //link other libs
@@ -6,7 +6,7 @@ dependencies {
 }
 ```
 
-##Maven
+## Maven
 ```xml
 <dependency>
     <groupId>com.github.clockbyte</groupId>
@@ -15,7 +15,7 @@ dependencies {
 </dependency>
 ```
 
-##Cloning
+## Cloning
 First of all you will have to clone the library.
 ```shell
 git clone https://github.com/clockbyte/admobadapter.git
@@ -28,7 +28,7 @@ File -> Import Project ...
 ```
 In the following dialog navigate to ```admobadapter-master``` which you cloned to your computer in the previous steps and select the `build.gradle`.
 
-##Or 
+## Or 
 you also can simply copy all the *.java from
 ```
 admobadapter/admobadapter/src/main/java/com/clockbyte/admobadapter/
