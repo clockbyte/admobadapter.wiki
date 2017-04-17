@@ -1,4 +1,4 @@
-##Contents
+## Contents
 
 * [Recipe 1 ListView with Advanced ads](https://github.com/clockbyte/admobadapter/wiki/Cookbook#the-recipe-1-for-a-listview-scrolling-with-advanced-ads)
 * [Recipe 2 RecyclerView with Advanced ads](https://github.com/clockbyte/admobadapter/wiki/Cookbook#the-recipe-2-for-a-recyclerview-scrolling-with-advanced-ads)
@@ -9,7 +9,7 @@
 * [HOWTO wrap your ad blocks into a ViewGroup (e.g. CardView)](https://github.com/clockbyte/admobadapter/wiki/Cookbook#in-case-you-want-to-wrap-your-ad-blocks-into-a-viewgroup-cardview-framelayout-etc)
 * [HOWTO use library with FirebaseAdapter](https://github.com/clockbyte/admobadapter/wiki/Cookbook#in-case-you-want-to-use-library-with-firebaseadapter)
 
-#The Recipe 1 for a ListView scrolling with Advanced ads
+# The Recipe 1 for a ListView scrolling with Advanced ads
 
 Let's start from your XML layout with the list. It could look like this:
 ```xml
@@ -102,7 +102,7 @@ Then in the corresponding java you'll have something like this:
     }
 ```
 
-#The Recipe 2 for a RecyclerView scrolling with Advanced ads
+# The Recipe 2 for a RecyclerView scrolling with Advanced ads
 
 The code is very same to the Recipe 1 (listview) so I'll post it here with the new comments only
 
@@ -284,7 +284,7 @@ public class RecyclerViewExampleItem extends FrameLayout {
 }
 ```
 
-#The Recipe 3 for a RecyclerView scrolling with Express ads
+# The Recipe 3 for a RecyclerView scrolling with Express ads
 
 I'd like to thank [Andrew Brogdon](https://github.com/RedBrogdon) for his [amazing samples](https://github.com/googleads/googleads-mobile-android-examples) for the Express ads. He has saved a lot of my days :)
 The code is very same to the Recipes 1 & 2 so I'll post it based on the Recipe 2 (Advanced ads in RecyclerView) with the new things only. If you need the Express ads in ListView you can easily modify the Recipe 1 in the same way OR just take a look at the sampleapp (switch to Recipe you interested in by modifying the sampleapp's manifest file).
@@ -367,7 +367,7 @@ For instance in your Activity's Java you'll have the following stuff (for Recycl
     }
 ```
 
-#In CASE you stucked with getting the correct item/index of a source collection in a ListView/RecyclerView click handler.
+# In CASE you stucked with getting the correct item/index of a source collection in a ListView/RecyclerView click handler.
 
 > Available since v1.3.1
 
@@ -390,7 +390,7 @@ According to this [issue](https://github.com/clockbyte/admobadapter/issues/10) a
 
 BTW **AdmobAdapterCalculator** gives you some other handy transformations with indices, kindly look into the documented code to know more. Also now you are able to inject your own indices logic to adapter wrapper. Just extend/override the **AdmobAdapterCalculator** with your implementation and pass it to the method adapterWrapper.setAdapterCalculator(...). 
 
-#In CASE you want to change/inject a custom layout for ads
+# In CASE you want to change/inject a custom layout for ads
 
 The layout for **Express** ads could be customized in your Admob console while creation of a native banner. According to this [issue](https://github.com/clockbyte/admobadapter/issues/31) you can inject a custom layout for **Advanced** ads  using the following snippet:
 ```java
@@ -408,7 +408,7 @@ adapterWrapper.setContentAdsLayoutContext(contentContext);
 You should **extend the base classes InstallAppAdLayoutContext/ContentAdLayoutContext** and **override the method bind()** in both with your custom binding strategy. See the source code of **InstallAppAdLayoutContext/ContentAdLayoutContext** to get better the way of binding :) 
 
 
-#In CASE you want to use a multiple unit ids
+# In CASE you want to use a multiple unit ids
 
 Thanks to good fellow [**@mourjan**](https://github.com/mourjan) now we have such a feature :)
 
@@ -440,7 +440,7 @@ Just use a new ctor and pass your ad presets. When the next ad block is to be pr
 Also use the `ExpressAdPreset.DEFAULT` to get the test preset for Express Ads with Admob's test unit id.
 
 
-#In CASE you want to wrap your ad blocks into a ViewGroup (CardView, FrameLayout, etc)
+# In CASE you want to wrap your ad blocks into a ViewGroup (CardView, FrameLayout, etc)
 
 A contribution of [**@lujop**](https://github.com/lujop)
 
@@ -484,6 +484,6 @@ By default (in `super.wrapAdView(adViewHolder, parent, viewType)`) this method r
 Pay attention to the **NativeExpressAdViewHolder adViewHolder**, it contains the ad view itself and also some useful states of current ad block (for instance if it was failed to load). And it is possible that this class will be improved and extended with other extra-info and events in future. 
 
 
-#In CASE you want to use library with FirebaseAdapter
+# In CASE you want to use library with FirebaseAdapter
 
 [Here is](https://github.com/kerolloskromer/database) some code shared with short howto.
