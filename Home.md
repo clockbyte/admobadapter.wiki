@@ -9,7 +9,7 @@ Admob Adapter is an Android library that makes it easy to integrate [Admob nativ
 
 <img src="https://raw.githubusercontent.com/clockbyte/admobadapter/master/screenshots/device-2015-08-28-012121.png" width="250"> <img src="https://raw.githubusercontent.com/clockbyte/admobadapter/master/screenshots/Screenshot_20160809-183435.png" width="250"> <img src="https://raw.githubusercontent.com/clockbyte/admobadapter/master/screenshots/ezgif.com-gif-maker.gif" width="250">
 
-#Main features
+# Main features
 
 * Publish of the native ads without changing the logic of your ```Adapter```
 * Customization: you can easily set the maximum count of ads per list, the count of items shown between ad blocks and a custom layouts for ads blocks.
@@ -17,7 +17,7 @@ Admob Adapter is an Android library that makes it easy to integrate [Admob nativ
 
 The admobadapter-sampleapp shows the available features and customizations.
 
-#Installation
+# Installation
 Now you are able to link Admobadapter via Gradle like this
 ```shell
 dependencies {
@@ -27,7 +27,7 @@ dependencies {
 ```
 [Here](https://github.com/clockbyte/admobadapter/wiki/Installation) you could find more ways.
 
-#Base usage
+# Base usage
 The quick and dirty start is shown in the sampleapp of the project (to switch the sample between the RecyclerView and ListView examples kindly edit the ```AndroidManifest.xml```)
 
 The Developer's guide on native ads could be found [here](https://developers.google.com/admob/android/native).
@@ -36,5 +36,5 @@ The [cook recipes could be found in the Wiki](https://github.com/clockbyte/admob
 
 Also feel free to ask me.
 
-#Contributions
+# Contributions
 Contributions are very welcome. If you find a bug in the library or want an improvement and feel you can work on it yourself, fork + pull request and i'll appreciate it much!
