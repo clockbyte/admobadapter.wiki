@@ -444,9 +444,41 @@ Also use the `ExpressAdPreset.DEFAULT` to get the test preset for Express Ads wi
 
 A contribution of [**@lujop**](https://github.com/lujop)
 
+> Changes since v1.4.0
+
+**Since 1.4.0 the logic of wrapping was changed**, and it comes less flexible than in prev versions. The reason is that we had to change many things in loading logic because finally we handle a recycling of ad blocks in both ListView and RecyclerView in our adapter wrappers. We're apologize for these changes and we're going to  improve this feature. Now you'd overload the method **getAdViewWrapper()** to create/inflate a wrapping view (a subclass of the **GroupView**) for ad blocks. Here is a short example which shows some text in a placeholder (**CardView**) while ad is loading. 
+
+```java
+        //your test devices' ids
+        String[] testDevicesIds = new String[]{getString(R.string.testDeviceID),AdRequest.DEVICE_ID_EMULATOR};
+
+        adapterWrapper = new AdmobExpressRecyclerAdapterWrapper(this, testDevicesIds){
+            @NonNull
+            @Override
+            protected ViewGroup getAdViewWrapper(ViewGroup parent) {
+                RecyclerView.LayoutParams lp = new RecyclerView.LayoutParams(RecyclerView.LayoutParams.MATCH_PARENT,
+                        RecyclerView.LayoutParams.WRAP_CONTENT);
+                CardView cardView = new CardView(MainActivity_RecyclerView_Express.this);
+                cardView.setLayoutParams(lp);
+
+                TextView textView = new TextView(MainActivity_RecyclerView_Express.this);
+                textView.setLayoutParams(lp);
+                textView.setText("Ad is loading...");
+                textView.setTextColor(Color.RED);
+
+                cardView.addView(textView);
+                //return wrapper view
+                return cardView;
+            }
+        };
+
+       //...other setup as usual.
+```
+By default (in `super.getAdViewWrapper(parent)`) this method returns an inflated **CardView** from the `com.clockbyte.admobadapter.R.layout.native_express_ad_container`. 
+
 > Available since v1.3.0
 
-Overload the method **wrapAdView()** to add ad blocks to the children of any GroupView**. Here is a very simple example how you can do it. 
+Overload the method **wrapAdView()** to add ad blocks to the children of any **GroupView**. Here is a very simple example how you can do it. 
 
 ```java
         //your test devices' ids
