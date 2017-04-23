@@ -446,8 +446,8 @@ A contribution of [**@lujop**](https://github.com/lujop)
 
 > Changes since v1.4.0
 
-**Since 1.4.0 the logic of wrapping was changed**, and it comes less flexible than in prev versions. The reason is that we finally handle a recycling of ad blocks in both ListView and RecyclerView in our adapter wrappers. Due to this fact we had to change many things in loading logic. We're apologize for these changes and we're going to  improve this feature. 
-Now you'd overload the method **getAdViewWrapper()** to create/inflate a wrapping view (a subclass of the **GroupView**) for ad blocks and return it to the adapterwrapper. It will add the ad into your wrapping view itself, via the method **addView()** in the end of a list of children views. Here is a short example which shows some text in a placeholder (**CardView**) while ad is loading. 
+**Since 1.4.0 the logic of wrapping was changed**, and it comes less flexible than in prev versions. The reason is that we finally handle a recycling of ad blocks in both ListView and RecyclerView in our adapter wrappers. Due to this fact we had to change many things in loading logic. We're apologize for these changes and we're going to  improve it in feature. 
+Now you'd overload the method **getAdViewWrapper()** to create/inflate a wrapping view (a subclass of the **GroupView**) for ad blocks and inject it to the adapter wrapper. It will add the ad into your wrapping view itself, via the method **addView()** in the end of a list of children views. Here is a short example which shows some text in a placeholder (**CardView**) while ad is loading. 
 
 ```java
         //your test devices' ids
