@@ -1,4 +1,4 @@
-## [v1.4.0](https://github.com/clockbyte/admobadapter/releases/tag/v1.4.0) Recycle handling!
+## [v1.4.0](https://github.com/clockbyte/admobadapter/releases/tag/v1.4.0) Recycle handling (still in Experimental)!
 * many changes in an internal logic of a loading and presenting ads (search "1.4.0" in Cookbook to find main things which could brake your code).
 * migrate to gradle 2.3.1 and bump all dependencies to latest available
 * NOW admobadapter REQUIRES MIN SDK 14 due to a migration to the 10.2.x google services
