@@ -1,3 +1,11 @@
+## [v1.4.0](https://github.com/clockbyte/admobadapter/releases/tag/v1.4.0) 
+* many changes in an internal logic of a loading and presenting ads (search "1.4.0" in Cookbook to find main things which could brake your code).
+* migrate to gradle 2.3.1 and bump all dependencies to latest available
+* NOW admobadapter REQUIRES MIN SDK 14 due to a migration to the 10.2.x google services
+* handles itself a recycling of ads in both ListView and RecyclingView. So ads should be different all over the list (besides a case when there's not enough ads in Admob Server).
+**Side effects:**
+* less flexibility in overriding a wrapping view for Native Express Ads. You only inflate your custom wrapping view and return it to the library. Lib adds ad into wrapping view itself.  Possibly will be improved in future. 
+
 ## [v1.3.2](https://github.com/clockbyte/admobadapter/releases/tag/v1.3.2) Fixes!
 * a fix for negative fetched count via PR by [@d-kostadinov](https://github.com/d-kostadinov).
 
