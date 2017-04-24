@@ -527,7 +527,7 @@ Pay attention to the **NativeExpressAdViewHolder adViewHolder**, it contains the
 
 > Available since v1.4.0
 
-For instance like this <br/>
+For instance for this layout <br/>
 <img src="https://raw.githubusercontent.com/clockbyte/admobadapter/experimental/screenshots/device-2017-04-24-202814.png" width="250"> <br/>
 you could use the following snippet:
 ```java
