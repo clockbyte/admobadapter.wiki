@@ -8,6 +8,7 @@
 * [HOWTO use multiple unit ids](https://github.com/clockbyte/admobadapter/wiki/Cookbook#in-case-you-want-to-use-a-multiple-unit-ids)
 * [HOWTO wrap your ad blocks into a ViewGroup (e.g. CardView)](https://github.com/clockbyte/admobadapter/wiki/Cookbook#in-case-you-want-to-wrap-your-ad-blocks-into-a-viewgroup-cardview-framelayout-etc)
 * [HOWTO use library with FirebaseAdapter](https://github.com/clockbyte/admobadapter/wiki/Cookbook#in-case-you-want-to-use-library-with-firebaseadapter)
+* [HOWTO display items in RecyclerViews via GridLayoutManager using span](https://github.com/clockbyte/admobadapter/wiki/Cookbook#in-case-you-want-to-use-library-with-firebaseadapter)
 
 # The Recipe 1 for a ListView scrolling with Advanced ads
 
@@ -520,3 +521,26 @@ Pay attention to the **NativeExpressAdViewHolder adViewHolder**, it contains the
 # In CASE you want to use library with FirebaseAdapter
 
 [Here is](https://github.com/kerolloskromer/database) some code shared with short howto.
+
+
+# HOWTO display items in RecyclerViews via GridLayoutManager using spanning
+
+> Available since v1.4.0
+
+For instance like this 
+<img src="https://raw.githubusercontent.com/clockbyte/admobadapter/experimental/screenshots/device-2017-04-24-202814.png" width="250">
+you could use the following snippet:
+```java
+rvMessages.setAdapter(adapterWrapper); // setting an AdmobExpressRecyclerAdapterWrapper to a RecyclerView
+//use the following commented block to use a grid layout with spanning ad blocks
+GridLayoutManager mLayoutManager = new GridLayoutManager(this, 2);
+mLayoutManager.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
+    @Override
+    public int getSpanSize(int position) {
+        if(adapterWrapper.getItemViewType(position) == adapterWrapper.getViewTypeAdExpress())
+            return 2;
+        else return 1;
+    }
+});
+rvMessages.setLayoutManager(mLayoutManager);*/
+```
