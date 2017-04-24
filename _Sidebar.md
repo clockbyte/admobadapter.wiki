@@ -1,1 +1,1 @@
-# We've released [v1.3.2](https://github.com/clockbyte/admobadapter/releases/tag/v1.3.2)! some bugfixes (see release info)
+# We've released [v1.4.0](https://github.com/clockbyte/admobadapter/releases/tag/v1.4.0)! a recycling of express ads was handled
