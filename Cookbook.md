@@ -456,22 +456,36 @@ Now you'd overload the method **getAdViewWrapper()** to create/inflate a wrappin
         String[] testDevicesIds = new String[]{getString(R.string.testDeviceID),AdRequest.DEVICE_ID_EMULATOR};
 
         adapterWrapper = new AdmobExpressRecyclerAdapterWrapper(this, testDevicesIds){
-            @NonNull
+  @NonNull
             @Override
             protected ViewGroup getAdViewWrapper(ViewGroup parent) {
-                RecyclerView.LayoutParams lp = new RecyclerView.LayoutParams(RecyclerView.LayoutParams.MATCH_PARENT,
-                        RecyclerView.LayoutParams.WRAP_CONTENT);
-                CardView cardView = new CardView(MainActivity_RecyclerView_Express.this);
-                cardView.setLayoutParams(lp);
+                //return some inflated ViewGroup for wrapping ad view into it
+                return (ViewGroup) LayoutInflater.from(parent.getContext()).inflate(R.layout.native_express_ad_container,
+                        parent, false);
+            }
 
-                TextView textView = new TextView(MainActivity_RecyclerView_Express.this);
-                textView.setLayoutParams(lp);
-                textView.setText("Ad is loading...");
-                textView.setTextColor(Color.RED);
+            // it's necessary to override this method if wrapper (R.layout.native_express_ad_container) has complex layout, at least ad view is not among of it's direct children. See super implementation, maybe it's enough for you
+            @Override
+            protected void recycleAdViewWrapper(@NonNull ViewGroup wrapper, @NotNull NativeExpressAdView ad) {
+                //get the view which directly will contain ad
+                ViewGroup container = (ViewGroup) wrapper.findViewById(R.id.ad_container);
+                /**iterating through all children of the container view and remove the first occured {@link NativeExpressAdView}. It could be different with {@param ad}!!!*/
+                for (int i = 0; i < container.getChildCount(); i++) {
+                    View v = container.getChildAt(i);
+                    if (v instanceof NativeExpressAdView) {
+                        container.removeViewAt(i);
+                        break;
+                    }
+                }
+            }
 
-                cardView.addView(textView);
-                //return wrapper view
-                return cardView;
+            //Override it if you want to customize the ad view place in the wrapper's (R.layout.native_express_ad_container) hierarchy. See super implementation, maybe it's enough for you.
+            @Override
+            protected void addAdViewToWrapper(@NonNull ViewGroup wrapper, @NotNull NativeExpressAdView ad) {
+                //get the view which directly will contain ad
+                ViewGroup container = (ViewGroup) wrapper.findViewById(R.id.ad_container);
+                /**add the {@param ad} directly to the end of container*/
+                container.addView(ad);
             }
         };
 
