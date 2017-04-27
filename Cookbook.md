@@ -546,3 +546,6 @@ mLayoutManager.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
 });
 rvMessages.setLayoutManager(mLayoutManager);
 ```
+
+# HOWTO handle the error "W/Ads: Not enough space to show ad! Wants: (320, 100), Has: (300, 100)"
+
