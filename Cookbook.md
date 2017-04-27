@@ -9,6 +9,7 @@
 * [HOWTO wrap your ad blocks into a ViewGroup (e.g. CardView)](https://github.com/clockbyte/admobadapter/wiki/Cookbook#in-case-you-want-to-wrap-your-ad-blocks-into-a-viewgroup-cardview-framelayout-etc)
 * [HOWTO use library with FirebaseAdapter](https://github.com/clockbyte/admobadapter/wiki/Cookbook#in-case-you-want-to-use-library-with-firebaseadapter)
 * [HOWTO display items in RecyclerViews via GridLayoutManager using span](https://github.com/clockbyte/admobadapter/wiki/Cookbook#howto-display-items-in-recyclerviews-via-gridlayoutmanager-using-spanning)
+* [HOWTO handle the error "W/Ads: Not enough space to show ad! Wants: (320, 100), Has: (300, 100)"](https://github.com/clockbyte/admobadapter/wiki/Cookbook#howto-handle-the-error-wads-not-enough-space-to-show-ad-wants-320-100-has-300-100)
 
 # The Recipe 1 for a ListView scrolling with Advanced ads
 
@@ -549,3 +550,13 @@ rvMessages.setLayoutManager(mLayoutManager);
 
 # HOWTO handle the error "W/Ads: Not enough space to show ad! Wants: (320, 100), Has: (300, 100)"
 
+You should pay attention to all left/right margins and paddings which could reduce the width of your ad. Usually it is paddings for RecyclerView. So setting AdSize for our adapter wrapper, you should decrease AdSize's width like this:
+```java
+double scale = getResources().getDisplayMetrics().density;
+//don't forget about other margins/paddings, i.e. a CardView which holds your ad. By default admobadapter wraps ads in CardView without paddings. 
+int width = mRecyclerView.getWidth() - mRecyclerView.getPaddingLeft() - mRecyclerView.getPaddingRight();
+//NOTE that adsize expects sizes in DPs, so convert width to DP. 
+AdSize adSize = new AdSize((int)(width/scale), 100);
+//Then pass adSize to the appropriate ctor of adapter wrapper.
+//NOTE that mRecyclerView.getWidth() will be available only after your mRecyclerView will be ready. So if getWidth() returns zero, then you could wrap this code in mRecyclerView.post(new Runnable(){...<insert the snippet here>...});
+```
