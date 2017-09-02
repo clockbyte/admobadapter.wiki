@@ -304,6 +304,8 @@ dependencies {
 
 I used the adUnitId from [Mr. Brogdon's example](https://github.com/googleads/googleads-mobile-android-examples) for a test purposes but you have to go to your Admob Console and create there a new Express native banner for your app, set up it's CSS and get the unit ID there. 
 
+> Since 1.4.5 the Builder should be used to create an instance of adapter wrappers for Express ads.
+
 For instance in your Activity's Java you'll have the following stuff (for RecyclerView):
 ```java
     RecyclerView rvMessages;
