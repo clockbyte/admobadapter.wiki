@@ -446,6 +446,7 @@ A contribution of [**@lujop**](https://github.com/lujop)
 **Since 1.4.1 the logic of wrapping was changed**. Now you'd overload the method **getAdViewWrapper()** to create/inflate a wrapping view (a subclass of the **GroupView**) for ad blocks and inject it to the adapter wrapper. It will add the ad into your wrapping view itself, via the method **addAdViewToWrapper()** (which is also customizeable) in the end of a list of children views. Here is a short example which shows some text in a placeholder (**CardView**) while ad is loading. 
 
 > Changes since v1.4.5
+
 You should extend **AdViewWrappingStrategyBase** to inject your wrapping logic to the adapter wrapper. override the methods you need, then pass it's instance to the **Builder#setAdViewWrappingStrategy(...)**
 
 ```java
