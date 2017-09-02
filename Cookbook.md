@@ -335,21 +335,14 @@ For instance in your Activity's Java you'll have the following stuff (for Recycl
          //your test devices' ids
         String[] testDevicesIds = new String[]{getString(R.string.testDeviceID),AdRequest.DEVICE_ID_EMULATOR};
         //when you'll be ready for release please use another ctor with admobReleaseUnitId instead.
-        adapterWrapper = new AdmobExpressRecyclerAdapterWrapper(this, testDevicesIds);
-        //By default the ad size is set to FULL_WIDTHx150
-        //To set a custom size you should use an appropriate ctor
-        //adapterWrapper = new AdmobExpressRecyclerAdapterWrapper(this, testDevicesIds, new AdSize(AdSize.FULL_WIDTH, 150));
-
-        //the code below is the same as in the Recipe 2
-        adapterWrapper.setAdapter(adapter);
-
-        adapterWrapper.setLimitOfAds(3);
-        adapterWrapper.setNoOfDataBetweenAds(10);
-        adapterWrapper.setFirstAdIndex(2);
-
-        //if you use several view types in your source adapter then you have to set the biggest view type value with the following method
-        //adapterWrapper.setViewTypeBiggestSource(100);
-
+        ad        //when you'll be ready for release please use another ctor with admobReleaseUnitId instead.
+        adapterWrapper = AdmobExpressRecyclerAdapterWrapper.builder(this)
+                .setLimitOfAds(10)
+                .setFirstAdIndex(2)
+                .setNoOfDataBetweenAds(10)
+                .setTestDeviceIds(testDevicesIds)
+                .setAdapter(adapter)
+                .build();
         rvMessages.setAdapter(adapterWrapper); 
 
         final String sItem = "item #";
