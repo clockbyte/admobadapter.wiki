@@ -1,1 +1,1 @@
-# We've released [v1.4.1](https://github.com/clockbyte/admobadapter/releases/tag/v1.4.1)! advanced wrapping ads
+# We've released [v1.4.5](https://github.com/clockbyte/admobadapter/releases/tag/v1.4.5)! VideoOptions and Builder for wrappers
