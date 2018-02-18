@@ -1,6 +1,6 @@
 ## Contents
 
-**Important!** The bunch of Express ads classes were marked as **deprecated** because AdMob finished support of it. Please use banners instead (this lib currently supports it due to our contributors).
+**Important!** The bunch of Express ads classes were marked as **deprecated** because [AdMob finished support of it](https://support.google.com/admob/answer/7527424). Please use banners instead (this lib currently supports it due to our contributors).
 
 * [Recipe 1 ListView with Advanced ads](https://github.com/clockbyte/admobadapter/wiki/Cookbook#the-recipe-1-for-a-listview-scrolling-with-advanced-ads)
 * [Recipe 2 RecyclerView with Advanced ads](https://github.com/clockbyte/admobadapter/wiki/Cookbook#the-recipe-2-for-a-recyclerview-scrolling-with-advanced-ads)
