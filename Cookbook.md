@@ -298,8 +298,8 @@ I guess **the important thing** is to use the latest versions (at this moment) o
 **in app's build.gradle**
 ```xml
 dependencies {
-        classpath 'com.android.tools.build:gradle:2.1.2'
-        classpath 'com.google.gms:google-services:3.0.0'
+        classpath 'com.android.tools.build:gradle:3.0.1'
+        classpath 'com.google.gms:google-services:3.1.1'
 }
 ```
 
