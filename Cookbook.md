@@ -2,7 +2,7 @@
 
 * [Recipe 1 ListView with Advanced ads](https://github.com/clockbyte/admobadapter/wiki/Cookbook#the-recipe-1-for-a-listview-scrolling-with-advanced-ads)
 * [Recipe 2 RecyclerView with Advanced ads](https://github.com/clockbyte/admobadapter/wiki/Cookbook#the-recipe-2-for-a-recyclerview-scrolling-with-advanced-ads)
-* [Recipe 3 RecyclerView with Express ads](https://github.com/clockbyte/admobadapter/wiki/Cookbook#the-recipe-3-for-a-recyclerview-scrolling-with-express-ads) (hot :100:)
+* [Recipe 3 RecyclerView with Banners](https://github.com/clockbyte/admobadapter/wiki/Cookbook#the-recipe-3-for-a-recyclerview-scrolling-with-express-ads) (hot :100:)
 * [HOWTO get the correct item/index of a source collection in a ListView/RecyclerView's click handler](https://github.com/clockbyte/admobadapter/wiki/Cookbook#in-case-you-stucked-with-getting-the-correct-itemindex-of-a-source-collection-in-a-listviewrecyclerview-click-handler)
 * [HOWTO change/inject a custom layout for Advanced/Express ads](https://github.com/clockbyte/admobadapter/wiki/Cookbook#in-case-you-want-to-changeinject-a-custom-layout-for-ads)
 * [HOWTO use multiple unit ids](https://github.com/clockbyte/admobadapter/wiki/Cookbook#in-case-you-want-to-use-a-multiple-unit-ids)
@@ -286,7 +286,7 @@ public class RecyclerViewExampleItem extends FrameLayout {
 }
 ```
 
-# The Recipe 3 for a RecyclerView scrolling with Express ads
+# The Recipe 3 for a RecyclerView scrolling with Banners
 
 I'd like to thank [Andrew Brogdon](https://github.com/RedBrogdon) for his [amazing samples](https://github.com/googleads/googleads-mobile-android-examples) for the Express ads. He has saved a lot of my days :)
 The code is very same to the Recipes 1 & 2 so I'll post it based on the Recipe 2 (Advanced ads in RecyclerView) with the new things only. If you need the Express ads in ListView you can easily modify the Recipe 1 in the same way OR just take a look at the sampleapp (switch to Recipe you interested in by modifying the sampleapp's manifest file).
