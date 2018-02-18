@@ -290,8 +290,7 @@ public class RecyclerViewExampleItem extends FrameLayout {
 
 # The Recipe 3 for a RecyclerView scrolling with Banners
 
-I'd like to thank [Andrew Brogdon](https://github.com/RedBrogdon) for his [amazing samples](https://github.com/googleads/googleads-mobile-android-examples) for the Express ads. He has saved a lot of my days :)
-The code is very same to the Recipes 1 & 2 so I'll post it based on the Recipe 2 (Advanced ads in RecyclerView) with the new things only. If you need the Express ads in ListView you can easily modify the Recipe 1 in the same way OR just take a look at the sampleapp (switch to Recipe you interested in by modifying the sampleapp's manifest file).
+The code is very same to the Recipes 1 & 2 so I'll post it based on the Recipe 2 (Advanced ads in RecyclerView) with the new things only. If you need the Banner ads in ListView you can easily modify the Recipe 1 in the same way OR just take a look at the sampleapp (switch to Recipe you interested in by modifying the sampleapp's manifest file).
 At first you should create a layout with a ListView/RecyclerView for your Activity and a corresponding Java for it as it has been described in the Recipes 1/2. You could use the same XML (kindly see in Recipe 2) for it so I won't post it here again. The code for RecyclerViewExampleItem/RecyclerExampleAdapter will be the same too. The Java for your Activity will be different a bit so we'll take a look at it below.
 
 I guess **the important thing** is to use the latest versions (at this moment) of the following plugins:
@@ -304,14 +303,14 @@ dependencies {
 }
 ```
 
-I used the adUnitId from [Mr. Brogdon's example](https://github.com/googleads/googleads-mobile-android-examples) for a test purposes but you have to go to your Admob Console and create there a new Express native banner for your app, set up it's CSS and get the unit ID there. 
+The adUnitId is got by default from [official docs](https://developers.google.com/admob/android/banner) for a test purposes but you have to go to your Admob Console and create there a new banner for your app and get the appropriate unit ID there. 
 
-> Since 1.4.5 the Builder should be used to create an instance of adapter wrappers for Express ads.
+> Since 1.4.5 the Builder should be used to create an instance of adapter wrappers for Banner ads.
 
 For instance in your Activity's Java you'll have the following stuff (for RecyclerView):
 ```java
     RecyclerView rvMessages;
-    AdmobExpressRecyclerAdapterWrapper adapterWrapper;
+    AdmobBannerRecyclerAdapterWrapper adapterWrapper;
 
 //...
 
@@ -320,10 +319,6 @@ For instance in your Activity's Java you'll have the following stuff (for Recycl
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main_recycleview);
-
-        //highly-recommended in Firebase docs to initialize things early as possible
-        //test_admob_app_id is different with unit_id! you could get it in your Admob console 
-        MobileAds.initialize(getApplicationContext(), getString(R.string.test_admob_app_id));
 
         initRecyclerViewItems();
     }
@@ -340,7 +335,7 @@ For instance in your Activity's Java you'll have the following stuff (for Recycl
         String[] testDevicesIds = new String[]{getString(R.string.testDeviceID),AdRequest.DEVICE_ID_EMULATOR};
         //when you'll be ready for release please use another ctor with admobReleaseUnitId instead.
         ad        //when you'll be ready for release please use another ctor with admobReleaseUnitId instead.
-        adapterWrapper = AdmobExpressRecyclerAdapterWrapper.builder(this)
+        adapterWrapper = AdmobBannerRecyclerAdapterWrapper.builder(this)
                 .setLimitOfAds(10)
                 .setFirstAdIndex(2)
                 .setNoOfDataBetweenAds(10)
@@ -363,6 +358,18 @@ For instance in your Activity's Java you'll have the following stuff (for Recycl
     protected void onDestroy() {
         super.onDestroy();
         adapterWrapper.release();
+    }
+
+    @Override
+    protected void onPause() {
+        adapterWrapper.pauseAll();
+        super.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        adapterWrapper.resumeAll();
     }
 ```
 
