@@ -1,1 +1,1 @@
-# We've released [v1.4.5](https://github.com/clockbyte/admobadapter/releases/tag/v1.4.5)! VideoOptions and Builder for wrappers
+# We've released [v1.4.6](https://github.com/clockbyte/admobadapter/releases/tag/v1.4.6)! Use banners support instead of deprecated express ads
