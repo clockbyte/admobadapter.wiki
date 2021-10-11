@@ -1,1 +1,1 @@
-# We've released [v1.4.6](https://github.com/clockbyte/admobadapter/releases/tag/v1.4.6)! Use banners support instead of deprecated express ads
+# We've released [v1.5.0](https://github.com/clockbyte/admobadapter/releases/tag/v1.5.0)!
